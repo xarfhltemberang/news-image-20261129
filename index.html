@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1024px;height:1024px;background:#f6f1e7;color:#191713;font-family:"Noto Sans",sans-serif;overflow:hidden}
+.wrap{width:1024px;height:1024px;padding:10px 16px 8px}
+/* ---------- header ---------- */
+header{border-bottom:4px solid #191713;padding-bottom:4px}
+.topline{display:flex;justify-content:space-between;font-size:10px;letter-spacing:2px;font-weight:700;color:#a61e1e;text-transform:uppercase}
+.topline span:last-child{color:#555}
+h1{font-size:36px;line-height:1.02;letter-spacing:1px;font-weight:900;text-align:center;margin-top:1px}
+h1 .red{color:#a61e1e}
+.dateline{display:flex;justify-content:center;gap:14px;align-items:baseline;margin-top:2px}
+.dateline .date{font-size:21px;font-weight:900;letter-spacing:3px}
+.dateline .sub{font-size:11px;color:#555;letter-spacing:1px}
+/* ---------- UTC timeline ---------- */
+.timeline{margin-top:6px;border:1.5px solid #191713;background:#fffdf6;padding:5px 10px 4px}
+.timeline .tl-title{font-size:9px;font-weight:900;letter-spacing:2px;color:#173a5e}
+.tl-track{position:relative;height:36px;margin-top:2px}
+.tl-line{position:absolute;left:0;right:0;top:18px;height:3px;background:#173a5e}
+.tl-tick{position:absolute;top:15px;width:1px;height:9px;background:#999}
+.tl-hour{position:absolute;top:26px;font-size:7.5px;color:#777;transform:translateX(-50%)}
+.tl-dot{position:absolute;top:11px;width:16px;height:16px;border-radius:50%;background:#a61e1e;color:#fff;font-size:8.5px;font-weight:900;display:flex;align-items:center;justify-content:center;transform:translateX(-50%);border:1.5px solid #fff;box-shadow:0 0 0 1px #a61e1e}
+.tl-lab{position:absolute;top:0;font-size:7.5px;font-weight:700;color:#333;transform:translateX(-50%);white-space:nowrap}
+/* ---------- heroes ---------- */
+.heroes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:7px}
+.hero{border:2px solid #191713;background:#fffdf6;padding:6px 8px 5px;position:relative}
+.hero .hn{position:absolute;top:-9px;left:8px;background:#a61e1e;color:#fff;font-size:11px;font-weight:900;padding:2px 7px}
+.hero svg.scene{display:block;width:100%;height:36px}
+.hero h2{font-size:14.5px;line-height:1.12;font-weight:900;margin-top:4px}
+.hero p{font-size:10px;line-height:1.25;margin-top:2px;color:#333}
+.hero .src{font-size:8.5px;font-weight:700;letter-spacing:1px;color:#173a5e;margin-top:3px}
+/* ---------- key numbers ---------- */
+.numbers{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:7px}
+.num{border:1.5px solid #173a5e;background:#173a5e;color:#fff;text-align:center;padding:3px 2px}
+.num b{display:block;font-size:17px;font-weight:900;line-height:1}
+.num span{font-size:8px;letter-spacing:.5px;line-height:1.2;display:block;margin-top:3px;color:#dbe7f3}
+/* ---------- region bar ---------- */
+.regions{margin-top:6px;display:flex;height:20px;border:1.5px solid #191713;overflow:hidden}
+.regions div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:9px;font-weight:900;letter-spacing:.5px;white-space:nowrap;overflow:hidden}
+.reg-eu{background:#173a5e}.reg-me{background:#a61e1e}.reg-am{background:#0f766e}.reg-ap{background:#c89b3c}.reg-af{background:#6b4fa1}.reg-gl{background:#555}
+/* ---------- story grid ---------- */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}
+.card{border:1.5px solid #191713;background:#fffdf6;padding:3px 6px 2px;display:flex;gap:6px;position:relative}
+.card .n{flex:0 0 15px;height:15px;background:#191713;color:#fff;font-size:9px;font-weight:900;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.card .ic{flex:0 0 26px;height:26px;margin-top:1px}
+.card .ic svg{width:26px;height:26px}
+.card .tx{flex:1;min-width:0}
+.card h3{font-size:10.5px;line-height:1.15;font-weight:900}
+.card p{font-size:8.5px;line-height:1.2;color:#333;margin-top:2px}
+.card .src{font-size:7.5px;font-weight:700;letter-spacing:.8px;color:#173a5e;margin-top:2px;display:block}
+/* ---------- footer: map + date check ---------- */
+footer{display:flex;gap:10px;margin-top:7px}
+.mapbox{flex:0 0 596px;border:1.5px solid #191713;background:#eaf0f5;padding:5px 8px 4px}
+.mapbox .mb-title{font-size:9px;font-weight:900;letter-spacing:2px;color:#173a5e}
+.mapbox svg{display:block;width:580px;height:78px}
+.mapbox .mb-note{font-size:8px;color:#666}
+.check{flex:1;border:2px solid #a61e1e;background:#fff;padding:6px 9px}
+.check h4{font-size:12px;font-weight:900;color:#a61e1e;letter-spacing:1px}
+.check p{font-size:9.5px;line-height:1.35;margin-top:3px}
+.check .verdict{margin-top:5px;font-size:9.5px;font-weight:900;background:#a61e1e;color:#fff;display:inline-block;padding:2px 7px}
+.sources{margin-top:4px;font-size:8px;color:#666;line-height:1.35;text-align:center}
+</style></head>
+<body><div class="wrap">
+<header>
+  <div class="topline"><span>The World in One Day</span><span>106 stories &middot; 707 headlines tracked</span><span>make.fun &middot; news-image-20261129</span></div>
+  <h1>THE WORLD IN <span class="red">ONE DAY</span></h1>
+  <div class="dateline"><span class="date">SUNDAY 29 NOVEMBER 2026</span><span class="sub">Every story below happened or was first reported on this day</span></div>
+</header>
+<div class="timeline">
+  <div class="tl-title">THE DAY IN UTC &mdash; FROM MIDNIGHT TO MIDNIGHT, 29 NOVEMBER 2026</div>
+  <div class="tl-track">
+    <div class="tl-line"></div>
+    <div class="tl-tick" style="left:0%"></div><div class="tl-hour" style="left:0%">00</div>
+    <div class="tl-tick" style="left:25%"></div><div class="tl-hour" style="left:25%">06</div>
+    <div class="tl-tick" style="left:50%"></div><div class="tl-hour" style="left:50%">12</div>
+    <div class="tl-tick" style="left:75%"></div><div class="tl-hour" style="left:75%">18</div>
+    <div class="tl-tick" style="left:100%"></div><div class="tl-hour" style="left:100%">24</div>
+    <div class="tl-dot" style="left:21%">27</div><div class="tl-lab" style="left:21%">Norse bust</div>
+    <div class="tl-dot" style="left:38%">12</div><div class="tl-lab" style="left:38%">Crete rescues</div>
+    <div class="tl-dot" style="left:58%">7</div><div class="tl-lab" style="left:58%">Myanmar toll 70+</div>
+    <div class="tl-dot" style="left:79%">1</div><div class="tl-lab" style="left:79%">Spain: PP + Vox win</div>
+    <div class="tl-dot" style="left:92%">28</div><div class="tl-lab" style="left:92%">LA aftershocks</div>
+  </div>
+</div>
+<div class="heroes">
+  <div class="hero"><span class="hn">1 &middot; TOP STORY</span>
+    <svg class="scene" viewBox="0 0 300 44"><rect x="0" y="0" width="300" height="44" fill="#fdeeda"/><rect x="14" y="24" width="46" height="17" rx="3" fill="#a61e1e"/><rect x="23" y="11" width="28" height="14" rx="2" fill="#fff" stroke="#191713" stroke-width="2"/><path d="M28 17l5-5 5 5" stroke="#a61e1e" stroke-width="2.5" fill="none"/><rect x="72" y="16" width="11" height="25" fill="#173a5e"/><rect x="88" y="9" width="11" height="32" fill="#c89b3c"/><rect x="104" y="19" width="11" height="22" fill="#a61e1e"/><rect x="120" y="5" width="11" height="36" fill="#0f766e"/><text x="146" y="20" font-size="14" font-weight="900" fill="#191713">PP 133 &middot; VOX 52</text><text x="146" y="37" font-size="12" font-weight="700" fill="#555">PSOE 115 &middot; majority 176</text></svg>
+    <h2>SPAIN SWINGS RIGHT</h2>
+    <p>People&rsquo;s Party and far-right Vox win a majority in Sunday&rsquo;s snap election. PM Pedro S&aacute;nchez concedes after eight years.</p>
+    <div class="src">THE GUARDIAN &middot; CBS NEWS</div>
+  </div>
+  <div class="hero"><span class="hn">2 &middot; MIDDLE EAST</span>
+    <svg class="scene" viewBox="0 0 300 44"><rect x="0" y="0" width="300" height="44" fill="#e8eef5"/><path d="M14 32 L52 32 L47 40 L20 40 Z" fill="#173a5e"/><rect x="28" y="18" width="7" height="14" fill="#173a5e"/><path d="M35 18 h22 v8 h-22z" fill="#0f766e"/><circle cx="72" cy="14" r="9" fill="#c89b3c"/><text x="92" y="20" font-size="14" font-weight="900" fill="#191713">PAKISTAN</text><text x="92" y="37" font-size="14" font-weight="900" fill="#a61e1e">&rarr; SAUDI ARABIA</text></svg>
+    <h2>PAKISTAN SENDS TROOPS TO SAUDI ARABIA</h2>
+    <p>First deployment under the August defence pact, after Houthi attacks on Jeddah port and Saudi gas sites.</p>
+    <div class="src">PBS NEWSHOUR &middot; BBC NEWS</div>
+  </div>
+  <div class="hero"><span class="hn">3 &middot; HORMUZ</span>
+    <svg class="scene" viewBox="0 0 300 44"><rect x="0" y="0" width="300" height="44" fill="#dcebf2"/><path d="M22 26 h110 l-9 11 H32z" fill="#173a5e"/><rect x="66" y="13" width="30" height="13" fill="#fff" stroke="#173a5e" stroke-width="2"/><circle cx="168" cy="12" r="8" fill="#a61e1e"/><path d="M168 20 v7 M163 24 l5 -3 5 3" stroke="#a61e1e" stroke-width="2" fill="none"/><path d="M156 38 q9 -7 18 0 q9 7 18 0" stroke="#173a5e" stroke-width="2" fill="none"/><text x="206" y="20" font-size="12" font-weight="900" fill="#a61e1e">2 TANKERS</text><text x="206" y="36" font-size="12" font-weight="700" fill="#191713">HIT MINES</text></svg>
+    <h2>TWO TANKERS HIT MINES IN HORMUZ</h2>
+    <p>Iran&rsquo;s navy says two oil tankers struck naval mines in the Strait of Hormuz as the US blockade holds.</p>
+    <div class="src">MIDDLE EAST EYE &middot; CBS NEWS</div>
+  </div>
+</div>
+<div class="numbers">
+  <div class="num"><b>1,246</b><span>Ukrainian drones Russia says it downed</span></div>
+  <div class="num"><b>70+</b><span>killed in Myanmar airstrikes</span></div>
+  <div class="num"><b>3,000,000</b><span>rials to the dollar &mdash; record low</span></div>
+  <div class="num"><b>176</b><span>seats for a Spain majority</span></div>
+  <div class="num"><b>$5.9bn</b><span>assets of seized US bank</span></div>
+  <div class="num"><b>2,000</b><span>migrants reach Crete in a day</span></div>
+</div>
+<div class="regions">
+  <div class="reg-eu" style="flex:33">EUROPE 11</div>
+  <div class="reg-me" style="flex:18">MIDDLE EAST 6</div>
+  <div class="reg-am" style="flex:18">AMERICAS 6</div>
+  <div class="reg-ap" style="flex:15">ASIA&ndash;PACIFIC 5</div>
+  <div class="reg-af" style="flex:8">AFRICA 2</div>
+  <div class="reg-gl" style="flex:8">GLOBAL 1</div>
+</div>
+<div class="grid">
+  <div class="card"><span class="n">4</span><div class="ic"><svg viewBox="0 0 26 26"><rect width="26" height="26" rx="4" fill="#173a5e"/><path d="M13 4 L16 11 L13 22 L10 11 Z" fill="#fff"/><path d="M4 13 h6 M16 13 h6" stroke="#fff" stroke-width="2"/></svg></div><div class="tx"><h3>RUSSIA: 1,246 DRONES DOWNED</h3><p>Record nightly shoot-downs claimed; strikes kill at least 10 across Ukraine.</p><span class="src">CBS &middot; EURONEWS</span></div></div>
+  <div class="card"><span class="n">5</span><div class="ic"><svg viewBox="0 0 26 26"><rect width="26" height="26" rx="4" fill="#a61e1e"/><path d="M6 20 h14 M8 20 v-8 M18 20 v-8 M5 12 h16" stroke="#fff" stroke-width="2" fill="none"/><circle cx="13" cy="8" r="3" fill="#fff"/></svg></div><div class="tx"><h3>ISRAEL UNITY TALKS END</h3><p>Eisenkot rejects Netanyahu&rsquo;s rotation offer; no further talks planned.</p><span class="src">AL JAZEERA &middot; GUARDIAN</span></div></div>
+  <div class="card"><span class="n">6</span><div class="ic"><svg viewBox="0 0 26 26"><rect width="26" height="26" rx="4" fill="#0f766e"/><path d="M13 3 v20 M5 8 h16 M7 8 l-2 6 a3 3 0 0 0 6 0 Z M19 8 l-2 6 a3 3 0 0 0 6 0 Z" stroke="#fff" stroke-width="1.8" fill="none"/></svg></div><div class="tx"><h3>GAZA FORCE GETS GO-AHEAD</h3><p>Israel approves pilot deployment of international stabilisation force.</p><span class="src">FRANCE 24 &middot; LE MONDE</span></div></div>
+  <div class="card"><span class="n">7</span><div class="ic"><svg viewBox="0 0 26 26"><rect width="26" height="26" rx="4" fill="#a61e1e"/><path d="M5 18 L13 6 L21 18 Z" fill="#fff"/><circle cx="13" cy="15" r="2.5" fill="#a61e1e"/></svg></div><div class="tx"><h3>MYANMAR STRIKES KILL 70+</h3><p>Airstrikes hit a wedding, a school and homes in Shan, Rakhine, Magway.</p><span class="src">ASSOCIATED PRESS</span></div></div>
+  <div class="card"><span class="n">8</span><div class="ic"><svg viewBox="0 0 26 26"><rect width="26" height="26" rx="4" fill="#c89b3c"/><path d="M13 4 l2 5 5 1 -4 4 1 6 -4 -3 -4 3 1 -6 -4 -4 5 -1z" fill="#fff"/></svg></div><div class="tx"><h3>BLAST AT AFGHAN SCHOOL KILLS 10</h3><p>Explosion near Kunar school wounds 110; explosives depot blamed.</p><span class="src">GUARDIAN &middot; AP</span></div></div>
+  <div class="card"><span class="n">9</span><div class="ic"><svg viewBox="0 0 26 26"><rect width="26" height="26" rx="4" fill="#173a5e"/><rect x="6" y="6" width="14" height="10" fill="#fff"/><path d="M6 11 h14 M10 6 v10 M16 6 v10" stroke="#173a5e" stroke-width="1.5"/><path d="M8 20 l3 -3 3 3" stroke="#fff" stroke-width="2" fill="none"/></svg></div><div class="tx"><h3>TAIWAN: DPP GAINS IN LOCAL VOTE</h3><p>Ruling party nearly doubles areas held; KMT keeps Taipei.</p><span class="src">GUARDIAN &middot; BBC</span></div></div>
+  <div class="card"><span class="n">10</span><div class="ic"><svg viewBox="0 0 26 26"><rect width="26" height="26" rx="4" fill="#6b4fa1"/><circle cx="9" cy="10" r="3" fill="#fff"/><circle cx="17" cy="10" r="3" fill="#fff"/><path d="M5 20 q4 -6 8 0 q4 -6 8 0" stroke="#fff" stroke-width="2" fill="none"/></svg></div><div class="tx"><h3>GEORGIA RALLIES FOR EU PATH</h3><p>Tens of thousands march in Tbilisi, 2 years after EU bid halted.</p><span class="src">TAGESSCHAU &middot; EURONEWS</span></div></div>
+  <div class="card"><span class="n">11</span><div class="ic"><svg viewBox="0 0 26 26"><rect width="26" height="26" rx="4" fill="#a61e1e"/><path d="M13 4 L16 11 L13 22 L10 11 Z" fill="#fff"/><path d="M4 13 h6 M16 13 h6" stroke="#fff" stroke-width="2"/></svg></div><div class="tx"><h3>SUDAN DRONES KILL 14 CIVILIANS</h3><p>Attacks in West Kordofan blamed on army drones, monitors say.</p><span class="src">THE HINDU</span></div></div>
+  <div class="card"><span class="n">12</span><div class="ic"><svg viewBox="0 0 26 26"><rect width="26" height="26" rx="4" fill="#0f766e"/><path d="M4 18 q3 -3 6 0 q3 3 6 0 q3 -3 6 0" stroke="#fff" stroke-width="2" fill="none"/><path d="M7 14 h12 l-2 -6 h-8z" fill="#fff"/></svg></div><div class="tx"><h3>CRETE: 2,000 MIGRANTS IN A DAY</h3><p>Most daily arrivals this year; 1,000+ rescued, two die in wreck.</p><span class="src">BBC &middot; AL JAZEERA</span></div></div>
+  <div class="card"><span class="n">13</span><div class="ic"><svg viewBox="0 0 26 26"><rect width="26" height="26" rx="4" fill="#0f766e"/><circle cx="13" cy="13" r="8" fill="none" stroke="#fff" stroke-width="2"/><path d="M13 8 v10 M8 13 h10" stroke="#fff" stroke-width="2"/></svg></div><div class="tx"><h3>MEASLES DEATHS AT RECORD LOW</h3><p>WHO: deaths at historic low; vaccines saved 60m+ lives since 2000.</p><span class="src">AFRICANEWS &middot; WHO</span></div></div>
+  <div class="card"><span class="n">14</span><div class="ic"><svg viewBox="0 0 26 26"><rect width="26" height="26" rx="4" fill="#c89b3c"/><circle cx="13" cy="9" r="4" fill="#fff"/><path d="M6 22 q2 -8 7 -8 q5 0 7 8z" fill="#fff"/></svg></div><div class="tx"><h3>NEWBORN SURVIVES EBOLA</h3><p>Two-week-old Hema survives in DR Congo centre; his mother died.</p><span class="src">AFRICANEWS &middot; SKY NEWS</span></div></div>
+  <div class="card"><span class="n">15</span><div class="ic"><svg viewBox="0 0 26 26"><rect width="26" height="26" rx="4" fill="#173a5e"/><circle cx="13" cy="13" r="8" fill="none" stroke="#fff" stroke-width="2"/><path d="M13 9 v8 M10 11 h6" stroke="#fff" stroke-width="2"/></svg></div><div class="tx"><h3>RIAL HITS 3 MILLION PER DOLLAR</h3><p>Iran&rsquo;s currency at record low as war and sanctions bite.</p><span class="src">BBC PERSIAN</span></div></div>
+  <div class="card"><span class="n">16</span><div class="ic"><svg viewBox="0 0 26 26"><rect width="26" height="26" rx="4" fill="#a61e1e"/><path d="M5 20 L11 12 L15 16 L22 7" stroke="#fff" stroke-width="2" fill="none"/><path d="M17 7 h5 v5" stroke="#fff" stroke-width="2" fill="none"/></svg></div><div class="tx"><h3>S&amp;P CUTS FRANCE OUTLOOK</h3><p>Outlook to negative; France slipped into recession, reports say.</p><span class="src">FRANCE 24</span></div></div>
+  <div class="card"><span class="n">17</span><div class="ic"><svg viewBox="0 0 26 26"><rect width="26" height="26" rx="4" fill="#173a5e"/><path d="M4 10 h18 M6 10 v9 M11 10 v9 M16 10 v9 M21 10 v9 M4 21 h18" stroke="#fff" stroke-width="2" fill="none"/></svg></div><div class="tx"><h3>US BANK SEIZED: $5.9BN</h3><p>United Fidelity Bank shut; largest US bank failure since 2024.</p><span class="src">GUARDIAN &middot; CNN</span></div></div>
+  <div class="card"><span class="n">18</span><div class="ic"><svg viewBox="0 0 26 26"><rect width="26" height="26" rx="4" fill="#555"/><rect x="5" y="5" width="16" height="12" fill="none" stroke="#fff" stroke-width="2"/><path d="M9 21 h8 M13 17 v4" stroke="#fff" stroke-width="2"/><path d="M8 9 l3 3 2 -2 3 3" stroke="#fff" stroke-width="1.8" fill="none"/></svg></div><div class="tx"><h3>UK WELFARE SYSTEMS OFFLINE</h3><p>DWP pulls systems after cyberattack; no evidence data was taken.</p><span class="src">FOX NEWS &middot; SCMP</span></div></div>
+  <div class="card"><span class="n">19</span><div class="ic"><svg viewBox="0 0 26 26"><rect width="26" height="26" rx="4" fill="#6b4fa1"/><path d="M8 6 h10 v4 H8z M8 12 h10 M8 16 h6" stroke="#fff" stroke-width="2" fill="none"/><circle cx="19" cy="19" r="3" fill="#fff"/></svg></div><div class="tx"><h3>COLLEGE BOARD HACK: AI SUSPECTED</h3><p>CSS Profile aid form still offline days before Dec 1 deadlines.</p><span class="src">NPR</span></div></div>
+  <div class="card"><span class="n">20</span><div class="ic"><svg viewBox="0 0 26 26"><rect width="26" height="26" rx="4" fill="#173a5e"/><path d="M13 4 l1.5 4 4 1.5 -4 1.5 -1.5 4 -1.5 -4 -4 -1.5 4 -1.5z" fill="#fff"/><path d="M5 18 h16" stroke="#fff" stroke-width="2"/></svg></div><div class="tx"><h3>SPACEX DENIES STARLINK REPORT</h3><p>Calls WaPo claim Iran used Starlink against US forces &lsquo;patently false&rsquo;.</p><span class="src">AL JAZEERA &middot; CNBC</span></div></div>
+  <div class="card"><span class="n">21</span><div class="ic"><svg viewBox="0 0 26 26"><rect width="26" height="26" rx="4" fill="#0f766e"/><rect x="6" y="6" width="14" height="14" fill="none" stroke="#fff" stroke-width="2"/><path d="M9 12 h8 M9 16 h5" stroke="#fff" stroke-width="2"/></svg></div><div class="tx"><h3>NVIDIA CHIPS FOUND IN CHINA</h3><p>Blackwell chips reached a site tied to Alice Huang.</p><span class="src">STRAITS TIMES</span></div></div>
+  <div class="card"><span class="n">22</span><div class="ic"><svg viewBox="0 0 26 26"><rect width="26" height="26" rx="4" fill="#a61e1e"/><path d="M13 4 a9 9 0 1 0 9 9" fill="none" stroke="#fff" stroke-width="2"/><path d="M13 8 v5 l4 3" stroke="#fff" stroke-width="2" fill="none"/></svg></div><div class="tx"><h3>OPENAI COUNTERSUES APPLE</h3><p>Accuses Apple of stealing trade secrets through a former employee.</p><span class="src">BBC &middot; EURONEWS</span></div></div>
+  <div class="card"><span class="n">23</span><div class="ic"><svg viewBox="0 0 26 26"><rect width="26" height="26" rx="4" fill="#c89b3c"/><path d="M5 20 V10 l8 -5 8 5 v10z" fill="none" stroke="#fff" stroke-width="2"/><path d="M10 20 v-6 h6 v6" fill="#fff"/></svg></div><div class="tx"><h3>BELGIUM HALTS GOOGLE DATA CENTRE</h3><p>Court stops &lsquo;illegal&rsquo; construction of AI centre amid green backlash.</p><span class="src">BBC NEWS</span></div></div>
+  <div class="card"><span class="n">24</span><div class="ic"><svg viewBox="0 0 26 26"><rect width="26" height="26" rx="4" fill="#173a5e"/><path d="M6 20 V8 M6 8 h12 M6 12 h9 M6 16 h9" stroke="#fff" stroke-width="2" fill="none"/></svg></div><div class="tx"><h3>SWISS VOTE: ARMS &amp; FIREWORKS</h3><p>Voters ease weapons exports and ban loud fireworks.</p><span class="src">BBC &middot; GUARDIAN</span></div></div>
+  <div class="card"><span class="n">25</span><div class="ic"><svg viewBox="0 0 26 26"><rect width="26" height="26" rx="4" fill="#0f766e"/><path d="M4 18 q3 -3 6 0 q3 3 6 0 q3 -3 6 0" stroke="#fff" stroke-width="2" fill="none"/><path d="M13 5 v6 M10 8 h6" stroke="#fff" stroke-width="2"/></svg></div><div class="tx"><h3>FALKLANDS OIL BID REJECTED</h3><p>Tribunal refuses Argentina&rsquo;s plea to halt Sea Lion drilling.</p><span class="src">BBC &middot; AFP</span></div></div>
+  <div class="card"><span class="n">26</span><div class="ic"><svg viewBox="0 0 26 26"><rect width="26" height="26" rx="4" fill="#6b4fa1"/><path d="M13 3 v20 M5 8 h16 M7 8 l-2 6 a3 3 0 0 0 6 0 Z M19 8 l-2 6 a3 3 0 0 0 6 0 Z" stroke="#fff" stroke-width="1.8" fill="none"/></svg></div><div class="tx"><h3>DUTERTE ICC TRIAL OPENS MONDAY</h3><p>Ex-president, 81, faces crimes-against-humanity charges in The Hague.</p><span class="src">CBC &middot; GUARDIAN</span></div></div>
+  <div class="card"><span class="n">27</span><div class="ic"><svg viewBox="0 0 26 26"><rect width="26" height="26" rx="4" fill="#a61e1e"/><path d="M4 14 h18 M7 14 l3 -6 h10 l3 6 M9 20 h8" stroke="#fff" stroke-width="2" fill="none"/><circle cx="9" cy="17" r="1.6" fill="#fff"/><circle cx="17" cy="17" r="1.6" fill="#fff"/></svg></div><div class="tx"><h3>NORSE ATLANTIC GOES BUST</h3><p>Budget airline files for bankruptcy; all flights cancelled.</p><span class="src">ASSOCIATED PRESS</span></div></div>
+  <div class="card"><span class="n">28</span><div class="ic"><svg viewBox="0 0 26 26"><rect width="26" height="26" rx="4" fill="#c89b3c"/><path d="M4 15 q3 -6 5 0 q2 6 4 0 q2 -6 4 0 q2 6 5 0" stroke="#fff" stroke-width="2" fill="none"/></svg></div><div class="tx"><h3>LA QUAKE AFTERSHOCKS CONTINUE</h3><p>100+ aftershocks after M5.0; LAX windows shattered.</p><span class="src">BBC NEWS</span></div></div>
+  <div class="card"><span class="n">29</span><div class="ic"><svg viewBox="0 0 26 26"><rect width="26" height="26" rx="4" fill="#173a5e"/><path d="M8 20 V9 a5 5 0 0 1 10 0 v11z" fill="none" stroke="#fff" stroke-width="2"/><path d="M11 9 v4 M15 9 v4" stroke="#fff" stroke-width="1.6"/></svg></div><div class="tx"><h3>MIKE LOVE DIES AT 85</h3><p>Beach Boys co-founder dies; voice of &lsquo;California Girls&rsquo;.</p><span class="src">BBC &middot; FRANCE 24</span></div></div>
+  <div class="card"><span class="n">30</span><div class="ic"><svg viewBox="0 0 26 26"><rect width="26" height="26" rx="4" fill="#a61e1e"/><circle cx="13" cy="13" r="9" fill="none" stroke="#fff" stroke-width="2"/><path d="M13 7 v6 l4 3" stroke="#fff" stroke-width="2" fill="none"/></svg></div><div class="tx"><h3>ANTONELLI WINS QATAR GP</h3><p>Mercedes rookie beats Russell; title race tightens in Lusail.</p><span class="src">CBC SPORTS &middot; AL JAZEERA</span></div></div>
+  <div class="card"><span class="n">31</span><div class="ic"><svg viewBox="0 0 26 26"><rect width="26" height="26" rx="4" fill="#0f766e"/><path d="M13 3 L20 8 L17 16 H9 L6 8 Z" fill="#fff"/><path d="M13 3 v5" stroke="#0f766e" stroke-width="1.5"/></svg></div><div class="tx"><h3>ITALY WIN DAVIS CUP AGAIN</h3><p>Beat Spain 2&ndash;1 in Bologna; fourth straight title.</p><span class="src">SKY SPORTS &middot; AL JAZEERA</span></div></div>
+</div>
+<footer>
+  <div class="mapbox">
+    <div class="mb-title">WHERE IT HAPPENED &mdash; NUMBERED LOCATOR MAP (SCHEMATIC, NOT TO SCALE)</div>
+    <svg viewBox="0 0 600 120">
+      <g fill="#c8d6e2" stroke="#8fa9bd" stroke-width="1">
+        <path d="M58 16 L100 8 L152 12 L168 26 L150 40 L118 48 L92 52 L68 44 L54 30 Z"/>
+        <path d="M150 56 L182 52 L198 66 L186 96 L170 106 L158 82 L148 62 Z"/>
+        <path d="M282 8 L318 5 L332 14 L322 27 L300 30 L284 20 Z"/>
+        <path d="M286 40 L332 38 L348 56 L332 86 L306 90 L290 62 Z"/>
+        <path d="M336 8 L472 6 L502 20 L482 46 L432 52 L392 46 L362 30 L340 18 Z"/>
+        <path d="M470 86 L512 82 L518 96 L486 102 L468 94 Z"/>
+      </g>
+      <g font-family="Noto Sans" font-size="7" font-weight="900" text-anchor="middle">
+        <g fill="#a61e1e"><circle cx="290" cy="34" r="7"/><text x="290" y="36.5" fill="#fff">1</text></g>
+        <g fill="#a61e1e"><circle cx="366" cy="49" r="7"/><text x="366" y="51.5" fill="#fff">2</text></g>
+        <g fill="#a61e1e"><circle cx="396" cy="44" r="7"/><text x="396" y="46.5" fill="#fff">3</text></g>
+        <g fill="#173a5e"><circle cx="358" cy="25" r="7"/><text x="358" y="27.5" fill="#fff">4</text></g>
+        <g fill="#173a5e"><circle cx="360" cy="40" r="7"/><text x="360" y="42.5" fill="#fff">5</text></g>
+        <g fill="#173a5e"><circle cx="350" cy="46" r="7"/><text x="350" y="48.5" fill="#fff">6</text></g>
+        <g fill="#173a5e"><circle cx="462" cy="50" r="7"/><text x="462" y="52.5" fill="#fff">7</text></g>
+        <g fill="#173a5e"><circle cx="418" cy="37" r="7"/><text x="418" y="39.5" fill="#fff">8</text></g>
+        <g fill="#173a5e"><circle cx="503" cy="46" r="7"/><text x="503" y="48.5" fill="#fff">9</text></g>
+        <g fill="#173a5e"><circle cx="375" cy="31" r="7"/><text x="375" y="33.5" fill="#fff">10</text></g>
+        <g fill="#173a5e"><circle cx="347" cy="58" r="7"/><text x="347" y="60.5" fill="#fff">11</text></g>
+        <g fill="#173a5e"><circle cx="340" cy="36" r="7"/><text x="340" y="38.5" fill="#fff">12</text></g>
+        <g fill="#173a5e"><circle cx="308" cy="31" r="7"/><text x="308" y="33.5" fill="#fff">13</text></g>
+        <g fill="#173a5e"><circle cx="342" cy="71" r="7"/><text x="342" y="73.5" fill="#fff">14</text></g>
+        <g fill="#173a5e"><circle cx="386" cy="36" r="7"/><text x="386" y="38.5" fill="#fff">15</text></g>
+        <g fill="#173a5e"><circle cx="300" cy="24" r="7"/><text x="300" y="26.5" fill="#fff">16</text></g>
+        <g fill="#173a5e"><circle cx="157" cy="32" r="7"/><text x="157" y="34.5" fill="#fff">17</text></g>
+        <g fill="#173a5e"><circle cx="292" cy="16" r="7"/><text x="292" y="18.5" fill="#fff">18</text></g>
+        <g fill="#173a5e"><circle cx="172" cy="33" r="7"/><text x="172" y="35.5" fill="#fff">19</text></g>
+        <g fill="#173a5e"><circle cx="178" cy="40" r="7"/><text x="178" y="42.5" fill="#fff">20</text></g>
+        <g fill="#173a5e"><circle cx="494" cy="32" r="7"/><text x="494" y="34.5" fill="#fff">21</text></g>
+        <g fill="#173a5e"><circle cx="184" cy="47" r="7"/><text x="184" y="49.5" fill="#fff">22</text></g>
+        <g fill="#173a5e"><circle cx="306" cy="13" r="7"/><text x="306" y="15.5" fill="#fff">23</text></g>
+        <g fill="#173a5e"><circle cx="315" cy="26" r="7"/><text x="315" y="28.5" fill="#fff">24</text></g>
+        <g fill="#173a5e"><circle cx="203" cy="112" r="7"/><text x="203" y="114.5" fill="#fff">25</text></g>
+        <g fill="#173a5e"><circle cx="300" cy="8" r="7"/><text x="300" y="10.5" fill="#fff">26</text></g>
+        <g fill="#173a5e"><circle cx="318" cy="8" r="7"/><text x="318" y="10.5" fill="#fff">27</text></g>
+        <g fill="#173a5e"><circle cx="103" cy="38" r="7"/><text x="103" y="40.5" fill="#fff">28</text></g>
+        <g fill="#173a5e"><circle cx="110" cy="45" r="7"/><text x="110" y="47.5" fill="#fff">29</text></g>
+        <g fill="#173a5e"><circle cx="386" cy="46" r="7"/><text x="386" y="48.5" fill="#fff">30</text></g>
+        <g fill="#173a5e"><circle cx="322" cy="28" r="7"/><text x="322" y="30.5" fill="#fff">31</text></g>
+      </g>
+    </svg>
+    <div class="mb-note">Red dots 1&ndash;3 are the day&rsquo;s top stories; navy dots 4&ndash;31 are the rest, in reading order.</div>
+  </div>
+  <div class="check">
+    <h4>&#10003; DATE CHECK &mdash; 29 NOVEMBER 2026</h4>
+    <p>Every one of the 31 stories above <b>happened or was first reported on Sunday 29 November 2026</b>, checked against the Guardian, BBC, AP, PBS, France 24, Al Jazeera, CBS, NPR and others on 30 Nov 2026. No story here is from an earlier day.</p>
+    <span class="verdict">31 STORIES &middot; 6 REGIONS &middot; ALL DATED 29 NOV 2026</span>
+  </div>
+</footer>
+<div class="sources">Sources: Guardian &middot; BBC &middot; AP &middot; PBS &middot; France 24 &middot; Al Jazeera &middot; CBS &middot; NPR &middot; The Hindu &middot; Africanews &middot; Straits Times &middot; Sky &middot; Euronews &middot; SCMP &middot; CBC &middot; CNN &middot; Fox &middot; UPI &middot; Yonhap &middot; RFI &middot; Tagesschau &middot; Le Monde &middot; Middle East Eye &mdash; all verified 30 Nov 2026</div>
+</div></body></html>
